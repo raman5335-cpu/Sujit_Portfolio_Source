@@ -1,0 +1,20 @@
+SUJIT VISHWAKARMA PORTFOLIO - HOW TO PUT IT LIVE ON YOUR DOMAIN
+
+This folder is the whole website. index.html is the home page.
+
+Option A - your domain is with Hostinger / GoDaddy / any cPanel host
+ 1. Log in to your hosting panel and open "File Manager".
+ 2. Open the folder called public_html (this is your domain's main folder).
+ 3. Upload everything inside this folder (index.html, assets, css, js and the PDF).
+    Keep the folder names exactly the same.
+ 4. Open your domain in a browser. Done.
+
+Option B - free hosting with Netlify (easiest)
+ 1. Go to app.netlify.com/drop and drag this whole folder onto the page.
+ 2. Netlify gives you a live link straight away.
+ 3. In Netlify: Site settings > Domain management > Add your domain,
+    then copy the 2 DNS records it shows into your domain provider's DNS page.
+    It can take a few hours to start working.
+
+Before going live, replace the LinkedIn and Behance links:
+ open index.html, search for linkedin.com/ and behance.net/ and paste the real profile links.
