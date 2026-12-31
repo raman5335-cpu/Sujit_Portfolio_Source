@@ -9,33 +9,34 @@ def case(k):
     shots=''.join(f'<figure><img src="assets/{s}.webp" alt="{alt}" loading="lazy" decoding="async"><figcaption>{alt}</figcaption></figure>' for s,alt in c['shots'])
     link=f'<a class="c2-link" href="{c["link"][0]}" target="_blank" rel="noopener">{c["link"][1]} ↗</a>' if c.get('link') else ''
     return f'''<main class="c2">
-<header class="c2-hero"><div class="c2-w">
+<header class="c2-hero" data-brief="Overview" id="br-ov-{k}"><div class="c2-w">
   <p class="c2-kick rv">Case study · {c["kick"]}</p>
   <h1 class="rv">{c["title"]}</h1>
   <p class="c2-lead rv">{c["lead"]}</p>
   <div class="c2-facts rv">{facts}</div>
   <div class="c2-nums rv">{nums}</div>
 </div></header>
-<section class="c2-sec"><div class="c2-w">
+<section class="c2-sec" data-brief="Problem" id="br-pr-{k}"><div class="c2-w">
   <h2 class="rv"><span>01</span>The problem</h2>
   <p class="c2-p rv">{c["problem"]}</p>
   <figure class="c2-fig rv"><img src="assets/{c["pimg"][0]}.webp" alt="{c["pimg"][1]}" loading="lazy" decoding="async"><figcaption>{c["pimg"][1]}</figcaption></figure>
 </div></section>
-<section class="c2-sec alt"><div class="c2-w">
+<section class="c2-sec alt" data-brief="Audience" id="br-aud-{k}"><div class="c2-w">
   <h2 class="rv"><span>02</span>Who it's for</h2>
   <div class="c2-who rv">{who}</div>
 </div></section>
-<section class="c2-sec"><div class="c2-w">
-  <h2 class="rv"><span>03</span>What I did <small>tap a step for why</small></h2>
+<section class="c2-sec c2-sk"><div class="c2-w"><div data-sk-slot="{k}" data-final="assets/{c["skimg"]}.webp" data-n1="03" data-n2="04"></div></div></section>
+<section class="c2-sec" data-brief="What I did" id="br-do-{k}"><div class="c2-w">
+  <h2 class="rv"><span>05</span>What I did <small>tap a step for why</small></h2>
   <ol class="c2-steps">{steps(c["steps"])}</ol>
 </div></section>
-<section class="c2-sec alt"><div class="c2-w">
-  <h2 class="rv"><span>04</span>Key screens</h2>
+<section class="c2-sec alt" data-brief="Screens" id="br-sc-{k}"><div class="c2-w">
+  <h2 class="rv"><span>06</span>Key screens</h2>
   <div class="c2-shots rv">{shots}</div>
   <p class="c2-swipe">Swipe to see more →</p>
 </div></section>
-<section class="c2-sec"><div class="c2-w">
-  <h2 class="rv"><span>05</span>Result</h2>
+<section class="c2-sec" data-brief="Result" id="br-re-{k}"><div class="c2-w">
+  <h2 class="rv"><span>07</span>Result</h2>
   <p class="c2-res rv">{c["result"]}</p>
   <p class="c2-next rv"><b>Next time:</b> {c["nexttime"]}</p>
   <div class="c2-cta rv">{link}<button class="btn" data-case="{c["other"][0]}">{c["other"][1]}</button></div>
@@ -44,7 +45,7 @@ def case(k):
 
 CASES={
 'vidhan-bhavan':dict(
- kick='Government · 2023', title='Vidhan Bhavan portal',
+ kick='Government · 2023', skimg='mls-landing', title='Vidhan Bhavan portal',
  lead='Maharashtra Legislature’s website, redesigned so citizens find things fast and staff can update it themselves.',
  facts=[('Role','Lead UI/UX Designer'),('Team','2 designers + HOD'),('Status','MVP, launching soon'),('Tools','Figma, Illustrator')],
  nums=[('40+ → 6','menu links grouped into 6 sections'),('19','admin modules, no developer needed'),('6,000+','debate records made searchable')],
@@ -61,7 +62,7 @@ CASES={
  nexttime='test with real Marathi-speaking citizens and run a full accessibility audit.',
  other=('comfort-fincap','Next: Comfort Fincap →')),
 'comfort-fincap':dict(
- kick='Fintech · 2023–24', title='Comfort Fincap',
+ kick='Fintech · 2023–24', skimg='cf-overview', title='Comfort Fincap',
  lead='An NBFC website rebuilt to earn trust and explain each loan clearly.',
  facts=[('Role','UI/UX Designer'),('Team','1 designer + HOD'),('Status','Live'),('Tools','Figma, Miro, Illustrator')],
  nums=[('3 → 10+','pages, one per loan product'),('5','loan products made easy to compare'),('5×','more leads after launch')],

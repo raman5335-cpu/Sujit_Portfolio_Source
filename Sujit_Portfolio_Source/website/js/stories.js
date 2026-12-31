@@ -52,6 +52,32 @@ window.STORIES = {
     ],
     result: 'A clean draft ready for WordPress; review cards are placeholders until real reviews are added.'
   },
+  scet: {
+    role: 'Admission desk, UX lead · AI-assisted build', tools: [],
+    problem: 'SCET engineering students needed one place to understand a 12-week Applied AI programme, pick their branch and register, from their phones.',
+    before: ['Course details spread across messages', 'Every branch saw the same generic course', 'No clear seats, fee or start date'],
+    after: 'An app-like admission desk: the course in one card, facts as tiles, then pick your branch.',
+    steps: [
+      ['The course in one card.', 'What, who and when are readable in the first card, before any scrolling.'],
+      ['Facts as tiles.', 'Start date, students registered, seats and fee: the four things students compare.'],
+      ['Pick your branch.', 'CS, Mechanical, Civil, Electrical and Chemical each get their own course track.'],
+      ['A bottom tab bar.', 'Admission, Courses and My dashboard feel like the apps students already use.']
+    ],
+    result: 'A working admission desk for the SCET Applied AI batch starting 5 Jan 2027.'
+  },
+  mrtrade: {
+    role: 'Education brand website, UX lead · AI-assisted build', tools: [],
+    problem: 'Mr Trade & Stocks teaches market structure, derivatives and AI tools. The site had to feel like a real trading desk and still be simple for beginners.',
+    before: ['Trading courses look the same everywhere', 'Beginners fear jargon like delta and theta', 'Too many offers, no single next step'],
+    after: 'A dark trading-desk site: a live chart first, greeks you can tap, one Enroll button.',
+    steps: [
+      ['Start with the market.', 'A live-feeling chart and market time show this is about real trading, not theory.'],
+      ['Learn by tapping.', 'Delta, gamma, theta and IV are tappable, so jargon becomes something to explore.'],
+      ['One bold promise.', '“Don’t just learn trading. Build your trading system.”'],
+      ['One action, everywhere.', 'Enroll Now sits in the header and after each section.']
+    ],
+    result: 'A complete course website with an 8-week, 24-session programme page, ready for launch.'
+  },
   maru: {
     role: 'Shopify store, UX + UI (built section by section)', tools: ['Shopify Dawn', 'Razorpay', 'Shiprocket', 'Reviews'],
     live: 'marubotanics.com',
@@ -111,9 +137,9 @@ window.STORIES = {
     result: 'A demo store for the pitch, plus a 6-month “fix, feed, scale” growth plan that starts with these fixes.'
   },
   mmint: {
-    role: 'Second iteration: brand, UX, interactions', tools: ['Own project photos', 'AI room preview', 'Montserrat + Poppins'],
+    role: 'Third iteration: brand, UX, interactions', tools: [],
     problem: 'Version one proved the content. Version two had to sell the experience of a finished home and match the business letterhead, M M Vishwakarma Interiors.',
-    beforeImg: 'interiors-d', beforeLabel: 'Version 1',
+    beforeImg: 'mmintprev-d', beforeLabel: 'Version 2', afterLabel: 'Version 3',
     before: ['Version 1 read like a catalogue of finishes', 'The brand didn’t match the letterhead on quotations', 'No way to imagine your own room'],
     after: 'Walk through a finished flat: rooms slide past, the kitchen turns in your hand.',
     steps: [
@@ -123,7 +149,7 @@ window.STORIES = {
       ['“Design my room with AI”.', 'A low-effort first step for people not ready to call. It still ends in a quote request.'],
       ['A sticky “Get free quote” button.', 'The one action that matters stays in reach on every screen.']
     ],
-    result: 'The version shown to clients today: same real photos, a much clearer path to a quote.'
+    result: 'Version 3 adds proof up front: 45+ years, 500+ locations and 80% repeat clients, right after the first screen.'
   },
   interiors: {
     role: 'First version: UX + UI', tools: ['Own project photos', 'Marcellus + Mukta', 'AI-assisted build'],
@@ -182,19 +208,19 @@ window.STORIES = {
     result: 'Shared with the owner as a live preview of the full growth system.'
   },
   ridly: {
-    role: 'Brand store, UX lead · AI-assisted build', tools: [],
-    problem: 'Ridly sells 3D-printed lamps, gifts and fandom pieces. The orange draft sold well on Instagram but felt loud as a store. The new “White Light” store had to feel calm and premium, like lamps you’d keep as art.',
-    beforeImg: 'ridlyprev-d', beforeLabel: 'Orange draft', afterLabel: 'White Light',
-    before: ['Loud orange felt like a sale, not a lamp brand', 'Lamps and small fixes were mixed together', 'Hard to imagine the lamp in your own room'],
-    after: 'A calm white store where the first lamp lights up when you point at it.',
+    role: 'Brand store, UX lead · AI-assisted build · live on Shopify', tools: [], live: 'ridly.in',
+    problem: 'Ridly sells 3D-printed lamps, bike accessories, organisers and wall art. The calm “White Light” draft looked good but felt too quiet for a Gen Z brand, and big photos meant only two products fit on a phone screen.',
+    beforeImg: 'ridlyprev-d', beforeLabel: 'White Light draft', afterLabel: 'Live store',
+    before: ['Quiet design for a loud, young brand', 'Only two products visible per screen', 'Lamps and other products mixed in one list'],
+    after: 'A matte black-and-orange store where the first lamp glows and six products fit in one view.',
     steps: [
-      ['A lamp you light yourself.', 'The first screen is one grey lamp. Point or tap and it glows warm, so people feel the product before they read a word.'],
-      ['Lamps first, everything else after.', 'Bestsellers, then “Shop by corner” (lamps, photo gifts, fandom, bathroom), so the brand reads as a lighting house.'],
-      ['Try it on your own desk.', 'Upload a photo of your room, drag a lamp onto it and see the glow before buying.'],
-      ['Every photo in the same frame.', 'All products sit in one square frame on warm paper, so the grid looks calm and premium.'],
-      ['Trust where people hesitate.', 'Free shipping over ₹999, bulb included, 7-day returns and Cash on Delivery sit next to the price.']
+      ['Sitemap first.', 'Five clear categories (lamps, bike accessories, organisers, wall art, personalised) were planned before any screen.'],
+      ['The glow sells the room.', 'One warm, lit lamp fills the first screen, because people buy the mood, not the plastic.'],
+      ['Matte orange only for buying.', 'Brand orange is kept for actions, so the next step always stands out on black.'],
+      ['Six products in one view.', 'Smaller tiles after feedback: shoppers compare more without endless scrolling.'],
+      ['Gen Z tone, short words.', '“Your room, but make it glow”: short, friendly lines instead of product jargon.']
     ],
-    result: 'Chosen on 14 Dec as the design going live on Ridly’s own Shopify store.'
+    result: 'Built as an editable Shopify theme and live on ridly.in since 26 Dec 2026.'
   },
   shivjan: {
     role: 'NGO website, UX + UI', tools: ['Bilingual Hindi/English', 'Fraunces', 'AI-assisted build'],
@@ -224,4 +250,119 @@ window.STORIES = {
     ],
     result: 'A working prototype to test with the first 10 small businesses before building the full product.'
   }
+};
+
+/* New sites (Dec 2026) */
+Object.assign(window.STORIES, {
+  iraya: {
+    role: 'Luxury ethnic-wear store, UX lead · AI-assisted build', tools: [],
+    problem: 'Iraya Althea sells sarees, lehengas, suits and gowns from ₹2,000. Buyers love the look but fear the classic online problem: the piece that arrives is not the piece in the photo.',
+    before: ['Ethnic-wear sites look like loud sale pages', 'Photos flatter, so buyers don’t trust what will arrive', 'Shoppers think in occasions (haldi, sangeet, wedding), not in product types'],
+    after: 'A wine-red boutique on a phone: one sari fills the screen, and every piece is filmed for you before it ships.',
+    steps: [
+      ['An unboxing first.', 'A short “open the box” moment sets the gift-like, boutique feeling before the store appears.'],
+      ['One piece, full height.', 'The hero is a single sari on a mannequin with a soft serif line: “Dressed for the evening they remember”.'],
+      ['Shop by occasion.', 'Haldi, sangeet and wedding looks are grouped as “Wedding season”, the way brides actually plan.'],
+      ['Filmed before it ships.', 'Choose a piece, the team films that exact piece in daylight, you say yes, then it is boxed.'],
+      ['Shop by detail.', 'Close-ups of borders, bells and embroidery let buyers judge the craft up close.'],
+      ['WhatsApp for every doubt.', 'Fit, fabric and colour questions go to a real person in one tap.']
+    ],
+    result: 'A complete storefront for Iraya Althea: occasion collections, a detail gallery and a filmed-before-shipping promise, ready to launch.'
+  },
+  puja: {
+    role: 'Online puja booking, UX lead · AI-assisted build', tools: [],
+    problem: 'Puja.com lets families book Satyanarayan Katha, Vastu Shanti or Navgrah Shanti performed by Vedic pandits, including families living abroad. People wanted to know it is real and done in their name.',
+    before: ['Online pujas feel impersonal and hard to trust', 'NRIs struggle with time zones and payments', 'People don’t know which puja to book or when'],
+    after: 'A warm saffron site that says the one thing that matters: your puja, in your name, live.',
+    steps: [
+      ['“In your name.”', 'Name and gotra in the sankalp is the core promise, so it is the headline.'],
+      ['Four trust tiles.', 'Verified pandits, video in your name, prasad to your door and safe payment sit right under the hero.'],
+      ['Three pujas, clearly priced.', 'A simple carousel of the three main pujas, each with what is included.'],
+      ['A corner for NRIs.', 'Weekend slots in your time zone, card payments and prasad sent to family in India.'],
+      ['When to book.', 'A short guide to auspicious days answers the question people ask before booking.']
+    ],
+    result: 'A booking-ready preview for Puja.com, with sample prices marked for confirmation.'
+  },
+  optf: {
+    role: 'Free class funnel, 3 pages, UX lead · AI-assisted build', tools: [],
+    problem: 'Mr Trade & Stocks runs a free live class, “Options Factory”, that leads to a ₹4,999 programme. The free page, the thank-you page and the paid page had to work as one journey.',
+    before: ['Free class pages feel like spam', 'People register and then never show up', 'The jump from free to ₹4,999 felt sudden'],
+    after: 'A dark trading-floor funnel: a dated Floor Pass, real Google reviews, and a calm path to the programme.',
+    steps: [
+      ['A Floor Pass with a date.', 'The free class becomes an event: Sat 26 Dec, 11 AM IST, 45 minutes live.'],
+      ['Real reviews before the form.', '4.6 stars from 83 Google reviews, with real student names, build trust first.'],
+      ['A short form.', 'Name, WhatsApp, email and who you are. Nothing more.'],
+      ['A thank-you page that works.', 'The link comes on WhatsApp, with a calendar button, so people actually attend.'],
+      ['The programme, explained.', 'The ₹4,999 page lists what you learn and why, for people who liked the class.']
+    ],
+    result: 'Three connected pages for mrtradeandstocks.com, previewed together before going live.'
+  },
+  greeks: {
+    role: 'Live class landing page, UX lead · AI-assisted build', tools: [],
+    problem: '“Greeks & Geeks Live” is a free 45-minute class on options trading and studying it faster with AI. It had to sign up students, professionals and faculty in one short page.',
+    before: ['Options jargon scares beginners', 'Too many details before the sign-up', 'No clear date choice'],
+    after: 'A light, friendly page: the promise, three fact chips, a form with two demo days, and one chart that explains the idea.',
+    steps: [
+      ['A plain promise.', '“Options trading, explained properly — and how to study it faster with AI.”'],
+      ['Facts as chips.', 'Free, 45 minutes, live on Google Meet, education only.'],
+      ['Pick your demo day.', 'Two slots, Sat 26 or Sun 27 Dec, so people choose instead of being told.'],
+      ['Know your worst case.', 'A simple payoff chart shows the main lesson: fix your maximum loss before you enter.'],
+      ['A clear “You’re in”.', 'After sign-up, the seat, the Meet link on WhatsApp and a calendar button.']
+    ],
+    result: 'A sign-up page ready to connect to WhatsApp reminders.'
+  },
+  aijobs: {
+    role: 'Careers portal, UX lead · AI-assisted build', tools: [],
+    problem: 'Aanarch Media helps professionals find hourly, remote AI-training work with US-based AI companies. Job seekers needed to trust the roles and find theirs fast.',
+    before: ['Job boards feel like scams', 'Too many roles, no way to filter', 'People don’t know AI work is open to non-tech experts'],
+    after: 'A clean careers portal: one promise, four facts, search and filters, and honest notes on how hiring works.',
+    steps: [
+      ['One promise.', '“Train the world’s AI. Get paid in dollars.”'],
+      ['Four numbers first.', 'Open roles, pay per hour, 100% remote, free to apply.'],
+      ['Search and filters.', 'Finance, engineering, AI training and more, so each person finds their field.'],
+      ['Why apply through us.', 'Verified roles, interview tips, a real person on WhatsApp, zero fees.'],
+      ['More ways to get work.', 'Other platforms that accept people from India, so nobody waits on one application.']
+    ],
+    result: 'A working careers portal for Aanarch Media’s AI jobs programme.'
+  },
+  exim: {
+    role: 'Growth proposal site, UX lead · AI-assisted build', tools: [],
+    problem: 'An import–export trainer runs classes and a dropshipping store. We needed to show, on one page, how Aanarch would connect classroom, store and shipping into one business.',
+    before: ['Proposals are long PDFs nobody reads', 'The owner saw three separate businesses', 'Hard to picture what each service looks like'],
+    after: 'A dark editorial proposal: one big idea, five numbered parts, and a tab with a sample screen for each.',
+    steps: [
+      ['One big idea.', '“Classroom, store and shipping, working as one business.”'],
+      ['Five parts, one line each.', 'Academy, store, WhatsApp, content and shipping, numbered so the plan reads in seconds.'],
+      ['Tabs instead of a long scroll.', 'Each part opens with a sample screen, so it stays short on a phone.'],
+      ['A clear plan.', 'The last tab lists what happens first, next and after.']
+    ],
+    result: 'A collaboration preview the trainer can read on a phone in two minutes.'
+  }
+});
+
+/* How each AI site was built: the brief, the must-haves, and the rounds of edits.
+   Prompts are summarised from the build (not the word-for-word prompts). */
+window.PROCESS = {
+  thyne: { must: ['Real product photos, no stock images', 'Category tiles right after the hero', 'Gifting visible on every screen', 'One calm colour system'], rounds: [['Research', 'Studied CaratLane, GIVA and Palmonas on a phone.'], ['3 directions', 'Three looks tried; the calm jewellery-house one kept.'], ['Section by section', 'Hero, categories, collections and gifting prompted one at a time.'], ['Phone pass', 'Every tile and button checked at phone size.']] },
+  ridly: { must: ['At least 6 products visible on a phone', 'Orange only for buying', 'Gen Z tone, short words', 'Real lamps, glowing'], rounds: [['White Light draft', 'A calm first version, which felt too quiet.'], ['New direction', 'Matte black and orange, with the lamp glow as hero.'], ['Grid fix', 'Product tiles made smaller so six fit in view.'], ['Live on Shopify', 'Built into the live ridly.in store.']] },
+  mmint: { must: ['Brand taken from the letterhead', 'Real finished rooms', 'A free quote always one tap away', '45+ years of trust shown early'], rounds: [['Version 1', 'Proved the content and the sections.'], ['Version 2', 'Full-screen rooms and the letterhead colours.'], ['Version 3', 'Slow room drift, 360° kitchen and the AI room tool.'], ['Phone pass', 'Sticky quote button and lighter images.']] },
+  maru: { must: ['Shop by ingredient', 'Trust strip under the hero', 'A separate door for bulk buyers', 'Calm green and gold'] },
+  aanarch: { must: ['One action: the ₹99 call', 'Proof before promises', 'One brand system', 'Portfolio by category'] },
+  artarrow: { must: ['Look taken from the logo', 'Real, uncropped photos', 'Three simple categories', 'Trust before checkout'] },
+  natures: { must: ['Order on WhatsApp', 'Explain desi vs broiler simply', 'A friendly, cheeky voice', 'Clean WordPress build'] },
+  scet: { must: ['Course facts in one card', 'A track per branch', 'App-like bottom tabs', 'Fee, seats and start date visible'] },
+  mrtrade: { must: ['Feels like a trading desk', 'Jargon made tappable', 'One Enroll button', 'Simple for beginners'] },
+  slainte: { must: ['Trust strip: COD, returns, delivery', 'Photos carry the colour', 'Price beside every look', 'No permanent “sale” look'] },
+  interiors: { must: ['Only their real work', 'Colours from their finishes', 'No faces or client addresses', 'Built for phones'] },
+  yashraj: { must: ['Finished labs first', 'Answer the buyer’s three fears', 'Few words, gallery feel', 'Call and WhatsApp always visible'] },
+  benova: { must: ['Shop by concern', 'Colour = concern', 'Myth vs fact answers', 'App-like on phones'] },
+  skyshark: { must: ['Show the full system, not only a site', 'Every button goes to WhatsApp', 'Make first-timers feel safe', 'Live flying status'] },
+  shivjan: { must: ['Proof before the ask', 'Marathi + English headline', 'Donate and volunteer, two clear doors', 'Real faces'] },
+  taskpilot: { must: ['Jobs, not prompts', 'Minutes saved beside each job', 'Voice first for owners', 'Only four type sizes'] },
+  iraya: { brief: 'A luxury ethnic-wear store that feels like a boutique, and solves the biggest fear of buying online: what actually arrives.', must: ['One piece fills the phone screen', 'Shop by occasion: haldi, sangeet, wedding', '“Filmed before it ships” promise', 'Price from ₹2,000 visible at the top', 'WhatsApp one tap away'], rounds: [['Master prompt', 'Brand, audience, colours (wine red, cream, gold) and the full section list.'], ['Store build', 'Hero, collections, detail gallery and the filmed-for-you steps, prompted one by one.'], ['Final look', 'The unboxing intro, softer serif type and the burgundy gift box added.'], ['Phone pass', 'Hero text moved under the sari, tap sizes and spacing fixed.']] },
+  puja: { must: ['“In your name” as the headline', 'Four trust tiles', 'A corner for NRIs', 'Sample prices clearly marked'] },
+  optf: { must: ['A dated Floor Pass', 'Real Google reviews', 'A short form', 'Free → thank-you → programme as one journey'] },
+  greeks: { must: ['Plain, friendly promise', 'Two demo days to pick', 'One chart for the main idea', 'Clear “You’re in” step'] },
+  aijobs: { must: ['Verified roles only', 'Search and filters', 'Zero fees, said clearly', 'A real person on WhatsApp'] },
+  exim: { must: ['One big idea in the headline', 'Five numbered parts', 'A sample screen per part', 'Readable on a phone in two minutes'] }
 };

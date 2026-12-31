@@ -7,7 +7,7 @@
 
   /* ---------- smooth scrolling ---------- */
   let lenis = null;
-  if (window.Lenis && !reduce) {
+  if (window.Lenis && !reduce && fine) {
     lenis = new Lenis({ lerp: 0.085, smoothWheel: true });
     const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
     requestAnimationFrame(raf);

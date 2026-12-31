@@ -11,6 +11,14 @@
     const go = () => requestAnimationFrame(() => h.classList.add('in'));
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(go);
     setTimeout(go, 900);
+    // after the words arrive, the light ones come into focus as the page scrolls
+    if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      let tk = 0;
+      const focus = () => { tk = 0; const k = Math.min(1, scrollY / Math.max(240, innerHeight * 0.35)); h.style.setProperty('--hb', (7 * (1 - k)).toFixed(2)); };
+      addEventListener('scroll', () => { if (!tk) tk = requestAnimationFrame(focus); }, { passive: true });
+      setTimeout(() => { h.querySelectorAll('.w').forEach(w => w.style.transitionDelay = '0s'); }, 2600);
+      focus();
+    }
   }
 
   /* reveal on scroll, with a small stagger inside grids and lists */
@@ -121,20 +129,45 @@
     const aud = s.audience ? `<section class="st-sec"><h4>Who it's for</h4><div class="aud">${s.audience.map(([w, d]) => `<div><b>${esc(w)}</b><p>${esc(d)}</p></div>`).join('')}</div>${s.insight ? `<p class="aud-note">${esc(s.insight)}</p>` : ''}</section>` : '';
     const showShot = !s.beforeImg && !s.pages;
     const mobileOk = !el.hasAttribute('data-nomobile');
+    const isUI = (el.dataset.cat || '').includes('uiux');
+    const fin = `assets/web/${slug}-${mobileOk ? 'm' : 'd'}.webp`;
+    const sk = window.SK ? (isUI ? window.SK.book(slug, fin) : window.SK.blocks(slug, fin)) : '';
+    const P = (window.PROCESS || {})[slug] || {};
+    const must = P.must || s.before.slice(0, 3);
+    const rounds = P.rounds || [['Master prompt', 'The brief, the audience, the must-haves and the full list of sections, in one prompt.'], ['Section by section', 'Each section prompted on its own: what to change, what to keep, what to remove.'], ['Phone pass', 'Every screen checked at phone width; spacing, tap sizes and text fixed.'], ['Copy & polish', 'Headlines shortened, real content and photos put in place.']];
+    const short = s.role.split(',')[0].toLowerCase();
+    const build = isUI
+      ? `<section class="st-sec" data-brief="What I did" id="br-do-${slug}"><h4>What I did <small>tap for why</small></h4><ol class="steps tap">${s.steps.map(([a, b]) => `<li><details><summary>${esc(a)}</summary><p>${esc(b)}</p></details></li>`).join('')}</ol></section>`
+      : `<section class="st-sec pr" data-brief="How it started" id="br-st-${slug}"><h4>How it started</h4>
+          <div class="pr-start"><span class="pr-k">The brief</span><p>${esc(P.brief || s.problem)}</p></div></section>
+        <section class="st-sec pr" data-brief="Must-haves" id="br-mu-${slug}"><h4>Must-haves <small>agreed before any prompt</small></h4>
+          <ul class="pr-must">${must.map(m => `<li><i aria-hidden="true">✓</i>${esc(m)}</li>`).join('')}</ul></section>
+        <section class="st-sec pr" data-brief="Prompt plan" id="br-pp-${slug}"><h4>The prompt plan <small>customised, section by section</small></h4>
+          <div class="pr-master"><span class="pr-k">Master prompt</span><p>Build a phone-first ${esc(short)} for ${esc(el.dataset.title)}. ${esc(s.after)} Must have: ${esc(must.join('; '))}. Then wait: each section is built and checked one at a time.</p></div>
+          <ol class="pr-cards">${s.steps.map(([a, b], i) => `<li><span class="pr-n">Section ${String(i + 1).padStart(2, '0')}</span><b>${esc(a.replace(/\.$/, ''))}</b><p><span class="pr-k">Prompt</span>${esc(b)}</p><p class="pr-chk"><span>Desktop ✓</span><span>Phone ✓</span><span>Copy ✓</span></p></li>`).join('')}</ol>
+          <p class="pr-note">Not one prompt that made a website. Every section was prompted on its own, checked, and edited until it matched the plan. Prompts shown here are summarised.</p></section>
+        <section class="st-sec pr" data-brief="Edit rounds" id="br-ed-${slug}"><h4>Rounds of edits</h4>
+          <ol class="pr-rounds">${rounds.map(([a, b], i) => `<li><span>${i + 1}</span><div><b>${esc(a)}</b><p>${esc(b)}</p></div></li>`).join('')}</ol></section>`;
     vStory.innerHTML = `
-      <div class="st-role"><b>${esc(s.role)}</b></div>
-      <p class="st-lead">${esc(s.after)}</p>
-      <p class="st-sub">${esc(s.problem)}</p>
-      ${stats}
-      ${visual}
-      ${aud}
-      <div class="ba${showShot ? '' : ' one'}">
+      <section data-brief="Overview" id="br-ov-${slug}">
+        <div class="st-role"><b>${esc(s.role)}</b></div>
+        <p class="st-lead">${esc(s.after)}</p>
+        <p class="st-sub">${esc(s.problem)}</p>
+        ${stats}
+        ${visual}
+      </section>
+      ${aud ? aud.replace('<section class="st-sec">', `<section class="st-sec" data-brief="Audience" id="br-aud-${slug}">`) : ''}
+      <section class="ba${showShot ? '' : ' one'}" data-brief="Problem" id="br-pr-${slug}">
         <div class="ba-col bf"><h4>The problem</h4><ul>${s.before.slice(0, 3).map(b => `<li>${esc(b)}</li>`).join('')}</ul></div>
         ${showShot ? `<div class="ba-col af"><h4>After</h4><div class="shot"><img src="${after}" alt="The redesigned site" loading="lazy"></div></div>` : ''}
-      </div>
-      <section class="st-sec"><h4>What I did <small>tap for why</small></h4><ol class="steps tap">${s.steps.map(([a, b]) => `<li><details><summary>${esc(a)}</summary><p>${esc(b)}</p></details></li>`).join('')}</ol></section>
-      <div class="st-result"><i>Result</i><p>${esc(s.result)}</p></div>
-      <div class="st-go"><button data-go-mode="d">See full page</button>${mobileOk ? '<button data-go-mode="m">Phone view</button>' : ''}${s.live ? `<a href="https://${esc(s.live)}" target="_blank" rel="noopener">Visit ${esc(s.live)} ↗</a>` : ''}</div>`;
+      </section>
+      ${sk}
+      ${build}
+      <section data-brief="Result" id="br-re-${slug}">
+        <div class="st-result"><i>Result</i><p>${esc(s.result)}</p></div>
+        <div class="st-go"><button data-go-mode="d">See full page</button>${mobileOk ? '<button data-go-mode="m">Phone view</button>' : ''}${s.live ? `<a href="https://${esc(s.live)}" target="_blank" rel="noopener">Visit ${esc(s.live)} ↗</a>` : ''}</div>
+      </section>`;
+    if (window.SK) { window.SK.brief(vStory, vBody, $('.v-bar')); window.SK.watch(vStory, vBody); }
     $$('[data-go-mode]', vStory).forEach(b => b.addEventListener('click', () => setMode(b.dataset.goMode)));
     wireCmp($('.cmp', vStory));
     $$('[data-pg]', vStory).forEach(b => b.addEventListener('click', () => {
@@ -182,21 +215,31 @@
   vw.addEventListener('click', e => { if (e.target === vw) closeSite(); });
   addEventListener('keydown', e => { if (e.key === 'Escape') closeSite(); });
 
-  /* cards: the screens inside drift gently as the card passes */
-  if (!reduce) {
-    const stages = $$('.stage');
+  /* cards: on desktop only, the screens inside drift gently as the card passes (phones scroll natively, untouched) */
+  const fineP = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (!reduce && fineP) {
+    const stages = $$('.stage'); let tk2 = 0;
     const frame = () => {
-      const vh = innerHeight;
+      tk2 = 0; const vh = innerHeight;
       for (const s of stages) {
         const r = s.getBoundingClientRect();
         if (r.bottom < 0 || r.top > vh) continue;
         const k = (r.top + r.height / 2 - vh / 2) / vh;
         const a = $('.win, .s-img img', s), p = $('.phone, .ph', s);
-        if (a) a.style.translate = `0 ${k * -8}px`;
-        if (p) p.style.translate = `0 ${k * -22}px`;
+        if (a) a.style.transform = `translate3d(0,${(k * -8).toFixed(1)}px,0)`;
+        if (p) p.style.transform = `translate3d(0,${(k * -22).toFixed(1)}px,0)`;
       }
-      requestAnimationFrame(frame);
     };
-    requestAnimationFrame(frame);
+    addEventListener('scroll', () => { if (!tk2) tk2 = requestAnimationFrame(frame); }, { passive: true });
+    frame();
+  }
+
+  /* the top bar turns dark over the black chapters, like apple.com */
+  const nav = $('.nav'), darks = $$('[data-dark], .contact');
+  if (nav && darks.length) {
+    let tk3 = 0;
+    const tone = () => { tk3 = 0; const y = 30; nav.classList.toggle('on-dark', darks.some(d => { const r = d.getBoundingClientRect(); return r.top <= y && r.bottom > y; })); };
+    addEventListener('scroll', () => { if (!tk3) tk3 = requestAnimationFrame(tone); }, { passive: true });
+    tone();
   }
 })();
